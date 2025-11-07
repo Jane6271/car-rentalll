@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <style>
+        /* Main Content */
+        .main-content {
+            padding: 40px 0;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        /* Vehicle Tabs */
+        .vehicle-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .tab:hover {
+            background: #f5f5f5;
+        }
+
+        .tab.active {
+            background: #1976d2;
+            color: white;
+            border-color: #1976d2;
+        }
+
+        /* Vehicle Grid */
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .vehicle-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .vehicle-image {
+            width: 100%;
+            height: 390px;
+            background: #f0f0f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vehicle-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .vehicle-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(25, 118, 210, 0.9);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .vehicle-info {
+            padding: 20px;
+        }
+
+        .vehicle-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .vehicle-details {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .vehicle-detail {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .vehicle-detail i {
+            color: #1976d2;
+            font-size: 16px;
+        }
+
+        .vehicle-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1976d2;
+        }
+
+        .price span {
+            font-size: 14px;
+            font-weight: 400;
+            color: #666;
+        }
+
+        .view-details-btn {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .view-details-btn:hover {
+            background: #1565c0;
+        }
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header Styles */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #121314;
+}
+
+.logo i {
+    margin-right: 10px;
+    font-size: 28px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #0c0d0e;
+}
+
+.need-help {
+    display: flex;
+    align-items: center;
+    background-color: #1c1c1d;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: background-color 0.3s;
+}
+
+.need-help:hover {
+    background-color: #1565c0;
+}
+
+.need-help i {
+    margin-right: 8px;
+}
+
+.need-help a {
+    color: white;
+}
+
+
+
+/* Footer */
+footer {
+    background: #f8f9fa;
+    padding: 60px 0 30px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #1976d2;
+    font-weight: 600;
+}
+
+.footer-section p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #666;
+}
+
+.contact-item i {
+    color: #1976d2;
+    margin-right: 10px;
+    margin-top: 3px;
+    width: 16px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #666;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #1976d2;
+}
+
+.footer-app-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.footer-app-btn {
+    display: inline-flex;
+    align-items: center;
+    background: #1976d2;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: transform 0.3s;
+}
+
+.footer-app-btn:hover {
+    transform: translateY(-2px);
+}
+
+.footer-app-btn i {
+    font-size: 20px;
+    margin-right: 8px;
+}
+
+.footer-app-btn-text small {
+    display: block;
+    font-size: 9px;
+    opacity: 0.8;
+}
+
+.footer-app-btn-text strong {
+    display: block;
+    font-size: 12px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid #e0e0e0;
+    font-size: 13px;
+    color: #999;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .phones-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-title {
+        font-size: 32px;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+
+
+
+      <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                CarRental
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="Vehicles.html">Vehicles</a></li>
+                <li><a href="About Us.html">About Us</a></li>
+                <li><a href="Contact Us.html">Contact Us</a></li>
+                <li><a href="Details.html">Details</a></li>
+                <li class="need-help">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+1234567890">Need Help:<br> +1 234-567-890</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <h1 class="page-title">Select a vehicle group</h1>
+
+            <!-- Vehicle Tabs -->
+            <div class="vehicle-tabs">
+                <div class="tab active">All vehicles</div>
+                <div class="tab">Sedan</div>
+                <div class="tab">SUV</div>
+                <div class="tab">Van</div>
+                <div class="tab">Luxury</div>
+                <div class="tab">Convertible</div>
+            </div>
+
+            <!-- Vehicle Grid -->
+            <div class="vehicle-grid">
+                <!-- Mercedes Card -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://i.pinimg.com/736x/c2/db/88/c2db88b4d8ca627bf5108fb923983003.jpg"
+                            alt="Mercedes">
+                        <div class="vehicle-badge">Premium</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">Mercedes-Benz</h3>
+                        <div class="vehicle-details">
+                            <div class="vehicle-detail">
+                                <i class="fas fa-users"></i>
+                                <span>4 Seats</span>
+                            </div>
+                            <div class="vehicle-detail">
+                                <i class="fas fa-cog"></i>
+                                <span>Automatic</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price">$25<span>/day</span></div>
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Porsche Card -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://i.pinimg.com/1200x/30/41/cb/3041cb27927560a094dac6d3d8c9026a.jpg"
+                            alt="Porsche">
+                        <div class="vehicle-badge">Luxury</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">Porsche 911</h3>
+                        <div class="vehicle-details">
+                            <div class="vehicle-detail">
+                                <i class="fas fa-users"></i>
+                                <span>2 Seats</span>
+                            </div>
+                            <div class="vehicle-detail">
+                                <i class="fas fa-cog"></i>
+                                <span>Automatic</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price">$40<span>/day</span></div>
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BentleyCard -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://i.pinimg.com/736x/f7/f6/7e/f7f67ec34f51b068c5f646bb69be4167.jpg"
+                            alt="Mc Laren">
+                        <div class="vehicle-badge">luxury</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">Mc Laren</h3>
+                        <div class="vehicle-details">
+                            <div class="vehicle-detail">
+                                <i class="fas fa-users"></i>
+                                <span>5 Seats</span>
+                            </div>
+                            <div class="vehicle-detail">
+                                <i class="fas fa-cog"></i>
+                                <span>Automatic</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price">$35<span>/day</span></div>
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BMW Card -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://i.pinimg.com/736x/8e/e2/83/8ee28362532da6e32f82a777e9fc3718.jpg" alt="BMW">
+                        <div class="vehicle-badge">Premium</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">BMW Series 5</h3>
+                        <div class="vehicle-details">
+                            <div class="vehicle-detail">
+                                <i class="fas fa-users"></i>
+                                <span>4 Seats</span>
+                            </div>
+                            <div class="vehicle-detail">
+                                <i class="fas fa-cog"></i>
+                                <span>Automatic</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price">$38<span>/day</span></div>
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audi Card -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://i.pinimg.com/736x/27/dd/56/27dd56df00a9b5d2e5f0bfa1cd121c03.jpg" alt="Audi">
+                        <div class="vehicle-badge">Luxury</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">Audi R8</h3>
+                        <div class="vehicle-details">
+                            <div class="vehicle-detail">
+                                <i class="fas fa-users"></i>
+                                <span>4 Seats</span>
+                            </div>
+                            <div class="vehicle-detail">
+                                <i class="fas fa-cog"></i>
+                                <span>Automatic</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price">$42<span>/day</span></div>
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Porsche Card -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://i.pinimg.com/736x/2a/d7/a9/2ad7a95caf42b7caa074738fc8517452.jpg"
+                            alt="Porsche">
+                        <div class="vehicle-badge">Luxury</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">Porsche </h3>
+                        <div class="vehicle-details">
+                            <div class="vehicle-detail">
+                                <i class="fas fa-users"></i>
+                                <span>2 Seats</span>
+                            </div>
+                            <div class="vehicle-detail">
+                                <i class="fas fa-cog"></i>
+                                <span>Automatic</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price">$40<span>/day</span></div>
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mc laren Card -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://i.pinimg.com/736x/c6/01/01/c601019435e9680c96fc9a7dc0e708bb.jpg"
+                            alt="Mc Laren">
+                        <div class="vehicle-badge">luxury</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">Mc Laren p2</h3>
+                        <div class="vehicle-details">
+                            <div class="vehicle-detail">
+                                <i class="fas fa-users"></i>
+                                <span>5 Seats</span>
+                            </div>
+                            <div class="vehicle-detail">
+                                <i class="fas fa-cog"></i>
+                                <span>Automatic</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price">$35<span>/day</span></div>
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BMW Card -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://i.pinimg.com/736x/8a/e3/e4/8ae3e44e7158140838f29148592bbc43.jpg" alt="BMW">
+                        <div class="vehicle-badge">Premium</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">BMW Series 7</h3>
+                        <div class="vehicle-details">
+                            <div class="vehicle-detail">
+                                <i class="fas fa-users"></i>
+                                <span>4 Seats</span>
+                            </div>
+                            <div class="vehicle-detail">
+                                <i class="fas fa-cog"></i>
+                                <span>Automatic</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price">$38<span>/day</span></div>
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+                <!-- Ford Card -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://i.pinimg.com/1200x/da/de/ff/dadeffa6c113e136a130ed1467e7bd2c.jpg" alt="Ford">
+                        <div class="vehicle-badge">Standard</div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-name">Ford Mustang</h3>
+                        <div class="vehicle-details">
+                            <div class="vehicle-detail">
+                                <i class="fas fa-users"></i>
+                                <span>4 Seats</span>
+                            </div>
+                            <div class="vehicle-detail">
+                                <i class="fas fa-cog"></i>
+                                <span>Manual</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price">$30<span>/day</span></div>
+                            <button class="view-details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- About Us Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-header">
+                <h1 class="about-title">About Us</h1>
+                <p class="about-subtitle">Discover our story and commitment to excellence in car rental services</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <h2 class="card-title">Where every drink is extraordinary</h2>
+                    <p class="card-description">
+                        We believe in providing exceptional experiences that go beyond expectations. Our commitment
+                        to
+                        excellence ensures that every interaction with our service leaves you satisfied and wanting
+                        more. We take pride in delivering quality that speaks for itself.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-cocktail"></i>
+                    </div>
+                    <h2 class="card-title">Variety of drinks</h2>
+                    <p class="card-description">
+                        Just like a fine selection of beverages, we offer a diverse range of vehicles to suit every
+                        taste and requirement. From economy cars to luxury vehicles, our fleet is carefully curated
+                        to
+                        meet your specific needs and preferences.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h2 class="card-title">Minimum Freedom</h2>
+                    <p class="card-description">
+                        Experience the freedom of the open road with our flexible rental options. We believe in
+                        giving
+                        you the minimum restrictions and maximum freedom to explore your journey your way. No hidden
+                        fees, no complicated terms - just pure driving pleasure.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h2 class="card-title">Incredible Support</h2>
+                    <p class="card-description">
+                        Our dedicated support team is available 24/7 to assist you with any queries or concerns. We
+                        pride ourselves on providing prompt, professional, and personalized support to ensure your
+                        rental experience is smooth and hassle-free.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h2 class="card-title">Flexibility On The Go</h2>
+                    <p class="card-description">
+                        Life doesn't always go according to plan, and neither should your car rental. Our flexible
+                        booking system allows you to modify your reservation easily, ensuring that your rental
+                        adapts to
+                        your changing needs and schedule.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Car Rental</h3>
+                    <p>Your trusted partner for quality car rental services. We offer a wide range of vehicles to
+                        suit
+                        your needs and budget.</p>
+                    <div class="footer-app-buttons">
+                        <a href="#" class="footer-app-btn">
+                            <i class="fab fa-apple"></i>
+                            <div class="footer-app-btn-text">
+                                <small>Download on the</small>
+                                <strong>App Store</strong>
+                            </div>
+                        </a>
+                        <a href="#" class="footer-app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <div class="footer-app-btn-text">
+                                <small>Get it on</small>
+                                <strong>Google Play</strong>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Oxford Ave, Cary, NC 37511</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>mwiger@yahoo.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+537 547 - 6401</span>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Useful Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Services</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Vehicles</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Sedan</a></li>
+                        <li><a href="#">SUV</a></li>
+                        <li><a href="#">Van</a></li>
+                        <li><a href="#">Luxury</a></li>
+                        <li><a href="#">Convertible</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 Car Rental. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

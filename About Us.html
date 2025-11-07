@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* About Us Section */
+        .about-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            min-height: 100vh;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .about-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #1976d2, #64b5f6);
+            border-radius: 2px;
+        }
+
+        .about-subtitle {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+
+
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .content-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #1976d2, #64b5f6);
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1976d2, #64b5f6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .card-icon i {
+            font-size: 24px;
+            color: white;
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .card-description {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+
+        /* Special Features */
+        .features-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+            transition: background 0.3s;
+        }
+
+        .feature-item:hover {
+            background: #f8f9fa;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #1976d2, #64b5f6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: scale(1.1);
+        }
+
+        .feature-icon i {
+            font-size: 32px;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .feature-description {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #1976d2, #64b5f6);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .cta-description {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1976d2, #64b5f6);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(25, 118, 210, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1976d2;
+            padding: 15px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid #1976d2;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: #1976d2;
+            color: white;
+        }
+
+
+
+
+        /* Hero Section */
+        .hero--section {
+            background: linear-gradient(rgba(120, 148, 175, 0.85), rgba(99, 130, 190, 0.85)),
+                url('https://i.pinimg.com/736x/bf/b4/96/bfb49667238d1794b6bbfa784422e0d1.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .hero--title {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero--subtitle {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-form {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .search-btn {
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: #1565c0;
+        }
+
+
+
+
+
+        /* Download App Section */
+        .download-section {
+            background-color: #7b68ee;
+            padding: 60px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .download-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .app-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .app-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #000;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .app-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            background-color: #1a1a1a;
+        }
+
+        .app-btn i {
+            font-size: 1.8rem;
+        }
+
+        .app-btn-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .app-btn-text small {
+            font-size: 0.8rem;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        .app-btn-text strong {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .phones-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .phone-mockup {
+            width: 280px;
+            height: 560px;
+            perspective: 1000px;
+        }
+
+        .phone-frame {
+            width: 100%;
+            height: 100%;
+            background: #333;
+            border-radius: 36px;
+            padding: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transform-style: preserve-3d;
+            transform: rotateY(-10deg);
+            transition: transform 0.5s;
+        }
+
+        .phone-mockup:nth-child(2) .phone-frame {
+            transform: rotateY(10deg);
+        }
+
+        .phone-mockup:hover .phone-frame {
+            transform: rotateY(0deg);
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 26px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-notch {
+            width: 150px;
+            height: 25px;
+            background: #333;
+            border-radius: 0 0 15px 15px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .app-content {
+            padding: 40px 20px 20px;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .app-header h3 {
+            font-size: 24px;
+            color: #1976d2;
+            margin-bottom: 5px;
+        }
+
+        .app-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .car-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .car-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .car-item .car-image {
+            width: 50px;
+            height: 50px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .car-item .car-info {
+            flex: 1;
+        }
+
+        .car-item .car-info h4 {
+            font-size: 16px;
+            margin-bottom: 3px;
+            color: #333;
+        }
+
+        .car-item .car-info p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .car-item .car-price {
+            font-weight: 600;
+            color: #1976d2;
+        }
+
+
+
+
+
+
+
+
+
+        /* Reviews Section */
+        .reviews-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-header {
+            background-color: #590dc4;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 0;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .reviews-container {
+            background-color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 40px 20px;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .review-card {
+            width: 30%;
+            margin: 0 1.5%;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .review-text {
+            position: relative;
+            margin-bottom: 25px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+            font-style: italic;
+            min-height: 120px;
+        }
+
+        .review-text::before {
+            content: '"';
+            font-size: 60px;
+            color: #570cbe;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            opacity: 0.3;
+        }
+
+        .review-text::after {
+            content: '"';
+            font-size: 60px;
+            color: #5e10ca;
+            position: absolute;
+            bottom: -50px;
+            right: -10px;
+            opacity: 0.3;
+        }
+
+        .reviewer-info {
+            margin-top: 30px;
+        }
+
+        .reviewer-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #6a4c93;
+            margin: 0 auto 15px;
+            display: block;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+
+        /* Questions Section */
+        .questions-section {
+            padding: 40px 0 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .questions-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background-color: #7b68ee;
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .question-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .question i {
+            color: #7b68ee;
+            transition: transform 0.3s ease;
+        }
+
+        .question-item:hover .question i {
+            transform: rotate(90deg);
+        }
+
+        .answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            margin-top: 0;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .question-item.active .answer {
+            max-height: 200px;
+            margin-top: 15px;
+        }
+
+        .question-item.active .question i {
+            transform: rotate(90deg);
+        }
+
+        /* Booking Section */
+        .booking-section {
+            background-color: #7b68ee;
+            padding: 60px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .booking-info {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .booking-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .phone-number {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .phone-number i {
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        .book-btn {
+            display: inline-block;
+            background-color: #ff7b00;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 123, 0, 0.3);
+        }
+
+        .book-btn:hover {
+            background-color: #e56a00;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 123, 0, 0.4);
+        }
+
+        .car-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: auto;
+            /* Removed blur filter - now images are clear */
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(123, 104, 238, 0.15) 0%, rgba(123, 104, 238, 0) 100%);
+            border-radius: 10px;
+        }
+
+        /* Decorative Elements */
+        .decorative-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            top: -100px;
+            right: -50px;
+        }
+
+        .circle-2 {
+            width: 150px;
+            height: 150px;
+            bottom: -75px;
+            left: -50px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .booking-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .booking-info {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+
+            .car-image {
+                width: 100%;
+                max-width: 500px;
+            }
+
+            /* Adjust vehicle grid for tablets */
+            .vehicle-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .booking-title {
+                font-size: 1.8rem;
+            }
+
+            .phone-number {
+                font-size: 1.5rem;
+            }
+
+            .question {
+                font-size: 1.1rem;
+            }
+
+            .review-card {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+
+            .section-header h2 {
+                font-size: 24px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .phones-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .phone-mockup {
+                margin-bottom: 20px;
+            }
+
+            /* Adjust vehicle grid for mobile */
+            .vehicle-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .booking-title {
+                font-size: 1.5rem;
+            }
+
+            .phone-number {
+                font-size: 1.3rem;
+            }
+
+            .question-item {
+                padding: 15px 20px;
+            }
+        }
+
+        /* Animation */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header Styles */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #121314;
+}
+
+.logo i {
+    margin-right: 10px;
+    font-size: 28px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #0c0d0e;
+}
+
+.need-help {
+    display: flex;
+    align-items: center;
+    background-color: #1c1c1d;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: background-color 0.3s;
+}
+
+.need-help:hover {
+    background-color: #1565c0;
+}
+
+.need-help i {
+    margin-right: 8px;
+}
+
+.need-help a {
+    color: white;
+}
+
+
+
+
+
+
+
+
+/* Footer */
+footer {
+    background: #f8f9fa;
+    padding: 60px 0 30px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #1976d2;
+    font-weight: 600;
+}
+
+.footer-section p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #666;
+}
+
+.contact-item i {
+    color: #1976d2;
+    margin-right: 10px;
+    margin-top: 3px;
+    width: 16px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #666;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #1976d2;
+}
+
+.footer-app-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.footer-app-btn {
+    display: inline-flex;
+    align-items: center;
+    background: #1976d2;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: transform 0.3s;
+}
+
+.footer-app-btn:hover {
+    transform: translateY(-2px);
+}
+
+.footer-app-btn i {
+    font-size: 20px;
+    margin-right: 8px;
+}
+
+.footer-app-btn-text small {
+    display: block;
+    font-size: 9px;
+    opacity: 0.8;
+}
+
+.footer-app-btn-text strong {
+    display: block;
+    font-size: 12px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid #e0e0e0;
+    font-size: 13px;
+    color: #999;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .phones-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-title {
+        font-size: 32px;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+
+
+
+
+    
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                CarRental
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="Vehicles.html">Vehicles</a></li>
+                <li><a href="About Us.html">About Us</a></li>
+                <li><a href="Contact Us.html">Contact Us</a></li>
+                <li><a href="Details.html">Details</a></li>
+                <li class="need-help">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+1234567890">Need Help:<br> +1 234-567-890</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <!-- About Us Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-header">
+                <h1 class="about-title">About Us</h1>
+                <p class="about-subtitle">Discover our story and commitment to excellence in car rental services</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <h2 class="card-title">Where every drink is extraordinary</h2>
+                    <p class="card-description">
+                        We believe in providing exceptional experiences that go beyond expectations. Our commitment
+                        to
+                        excellence ensures that every interaction with our service leaves you satisfied and wanting
+                        more. We take pride in delivering quality that speaks for itself.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-cocktail"></i>
+                    </div>
+                    <h2 class="card-title">Variety of drinks</h2>
+                    <p class="card-description">
+                        Just like a fine selection of beverages, we offer a diverse range of vehicles to suit every
+                        taste and requirement. From economy cars to luxury vehicles, our fleet is carefully curated
+                        to
+                        meet your specific needs and preferences.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h2 class="card-title">Minimum Freedom</h2>
+                    <p class="card-description">
+                        Experience the freedom of the open road with our flexible rental options. We believe in
+                        giving
+                        you the minimum restrictions and maximum freedom to explore your journey your way. No hidden
+                        fees, no complicated terms - just pure driving pleasure.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h2 class="card-title">Incredible Support</h2>
+                    <p class="card-description">
+                        Our dedicated support team is available 24/7 to assist you with any queries or concerns. We
+                        pride ourselves on providing prompt, professional, and personalized support to ensure your
+                        rental experience is smooth and hassle-free.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h2 class="card-title">Flexibility On The Go</h2>
+                    <p class="card-description">
+                        Life doesn't always go according to plan, and neither should your car rental. Our flexible
+                        booking system allows you to modify your reservation easily, ensuring that your rental
+                        adapts to
+                        your changing needs and schedule.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Vehicles</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Start Your Journey?</h2>
+                <p class="cta-description">Join thousands of satisfied customers who trust us for their car rental
+                    needs
+                </p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn-primary">Book Now</a>
+                    <a href="#" class="btn-secondary">View Fleet</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Hero Section -->
+    <section class="hero--section">
+        <div class="container">
+            <h2 class="hero--title">Enjoy every mile with adorable companionship.</h2>
+            <p class="hero--subtitle">Find the perfect vehicle for your journey with our premium car rental service
+            </p>
+
+            <div class="search-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pickup">Pick-up Location</label>
+                        <input type="text" id="pickup" class="form-control" placeholder="City or Airport">
+                    </div>
+                    <div class="form-group">
+                        <label for="dropoff">Drop-off Location</label>
+                        <input type="text" id="dropoff" class="form-control" placeholder="City or Airport">
+                    </div>
+                    <div class="form-group">
+                        <label for="pickup-date">Pick-up Date</label>
+                        <input type="date" id="pickup-date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="dropoff-date">Drop-off Date</label>
+                        <input type="date" id="dropoff-date" class="form-control">
+                    </div>
+                </div>
+                <button class="search-btn">Search Cars</button>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+    <!-- Download App Section -->
+    <section class="download-section">
+        <div class="container">
+            <h1 class="download-title">Download mobile app</h1>
+
+            <div class="app-buttons">
+                <a href="#" class="app-btn">
+                    <i class="fab fa-apple"></i>
+                    <div class="app-btn-text">
+                        <small>Download on the</small>
+                        <strong>App Store</strong>
+                    </div>
+                </a>
+                <a href="#" class="app-btn">
+                    <i class="fab fa-google-play"></i>
+                    <div class="app-btn-text">
+                        <small>Get it on</small>
+                        <strong>Google Play</strong>
+                    </div>
+                </a>
+            </div>
+
+            <div class="phones-container">
+                <div class="phone-mockup">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <div class="phone-notch"></div>
+                            <div class="app-content">
+                                <div class="app-header">
+                                    <h3>Car Rental</h3>
+                                    <p>Find your perfect ride</p>
+                                </div>
+                                <div class="car-list">
+                                    <div class="car-item">
+                                        <div class="car-image">
+                                            <i class="fas fa-car" style="color: #1976d2;"></i>
+                                        </div>
+                                        <div class="car-info">
+                                            <h4>bmw series 7</h4>
+                                            <p>luxury• Automatic</p>
+                                        </div>
+                                        <div class="car-price">$45/day</div>
+                                    </div>
+                                    <div class="car-item">
+                                        <div class="car-image">
+                                            <i class="fas fa-car-side" style="color: #1976d2;"></i>
+                                        </div>
+                                        <div class="car-info">
+                                            <h4>Mc Laren</h4>
+                                            <p> luxury • Automatic</p>
+                                        </div>
+                                        <div class="car-price">$65/day</div>
+                                    </div>
+                                    <div class="car-item">
+                                        <div class="car-image">
+                                            <i class="fas fa-shuttle-van" style="color: #1976d2;"></i>
+                                        </div>
+                                        <div class="car-info">
+                                            <h4>Ford Transit</h4>
+                                            <p>Van • Manual</p>
+                                        </div>
+                                        <div class="car-price">$85/day</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phone-mockup">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <div class="phone-notch"></div>
+                            <div class="app-content">
+                                <div class="app-header">
+                                    <h3>Book Now</h3>
+                                    <p>Quick reservation</p>
+                                </div>
+                                <div style="padding: 20px;">
+                                    <div style="margin-bottom: 20px;">
+                                        <label
+                                            style="display: block; margin-bottom: 8px; font-size: 14px; color: #666;">Pickup
+                                            Location</label>
+                                        <input type="text" class="form-control" placeholder="Enter location"
+                                            style="font-size: 14px;">
+                                    </div>
+                                    <div style="margin-bottom: 20px;">
+                                        <label
+                                            style="display: block; margin-bottom: 8px; font-size: 14px; color: #666;">Date
+                                            & Time</label>
+                                        <input type="datetime-local" class="form-control" style="font-size: 14px;">
+                                    </div>
+                                    <button
+                                        style="width: 100%; background: #1976d2; color: white; border: none; padding: 14px; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                                        Search Available Cars
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Reviews Section -->
+    <div class="reviews-section">
+        <div class="section-header">
+            <h2>Reviews from our customers</h2>
+        </div>
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="review-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam auctor, nisl eget ultricies
+                    tincidunt, nisl nisl aliquam nisl.
+                </div>
+                <div class="reviewer-info">
+                    <img src="https://picsum.photos/seed/emanuel/70/70.jpg" alt="Emanuel Boyle" class="reviewer-avatar">
+                    <div class="reviewer-name">Emanuel Boyle</div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="review-text">
+                    Vivamus nec justo vitae elit tincidunt consequat. Aliquam erat volutpat. Sed quis velit eu nulla
+                    ultricies scelerisque.
+                </div>
+                <div class="reviewer-info">
+                    <img src="https://picsum.photos/seed/river/70/70.jpg" alt="River Graves" class="reviewer-avatar">
+                    <div class="reviewer-name">River Graves</div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="review-text">
+                    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+                    pariatur. Excepteur sint occaecat.
+                </div>
+                <div class="reviewer-info">
+                    <img src="https://picsum.photos/seed/aryal/70/70.jpg" alt="Aryal Malton" class="reviewer-avatar">
+                    <div class="reviewer-name">Aryal Malton</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Questions Section -->
+    <section class="questions-section">
+        <div class="container">
+            <div class="questions-container">
+                <div class="question-item">
+                    <div class="question">
+                        <span>How does it work?</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="answer">
+                        Our car rental process is simple. Just select your dates, choose a car, provide your
+                        details,
+                        and book. You'll receive a confirmation email with all the details.
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <div class="question">
+                        <span>Can I rent a car without a credit card?</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="answer">
+                        Yes, we accept debit cards and cash deposits for certain vehicle categories. However, a
+                        credit
+                        card is required for premium vehicles and for security purposes.
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <div class="question">
+                        <span>What's included in the rental price?</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="answer">
+                        Our rental prices include basic insurance, unlimited mileage, and 24/7 roadside assistance.
+                        Additional services like GPS, child seats, and additional drivers are available for an extra
+                        fee.
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <div class="question">
+                        <span>Can I modify or cancel my reservation?</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="answer">
+                        Yes, you can modify or cancel your reservation up to 24 hours before your pickup time
+                        without any penalty. Cancellations made less than 24 hours before may incur a fee.
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <div class="question">
+                        <span>What do I need to rent a car?</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="answer">
+                        You'll need a valid driver's license held for at least one year, a credit card in driver's
+                        name, and a form of identification (passport or ID card). International visitors may need an
+                        International Driving Permit.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+        <div class="decorative-circle circle-1"></div>
+        <div class="decorative-circle circle-2"></div>
+
+        <div class="booking-content">
+            <div class="booking-info fade-in">
+                <h2 class="booking-title">Looking for a car?</h2>
+                <div class="phone-number">
+                    <i class="fas fa-phone"></i>
+                    <span>+537 547 - 6401</span>
+                </div>
+                <a href="#" class="book-btn">Book now</a>
+            </div>
+
+            <div class="car-image">
+                <img src="data:image/jpeg;base64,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"
+                    alt="Rental Car">
+                <div class="image-overlay"></div>
+            </div>
+        </div>
+    </section>
+<!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Car Rental</h3>
+                    <p>Your trusted partner for quality car rental services. We offer a wide range of vehicles to
+                        suit
+                        your needs and budget.</p>
+                    <div class="footer-app-buttons">
+                        <a href="#" class="footer-app-btn">
+                            <i class="fab fa-apple"></i>
+                            <div class="footer-app-btn-text">
+                                <small>Download on the</small>
+                                <strong>App Store</strong>
+                            </div>
+                        </a>
+                        <a href="#" class="footer-app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <div class="footer-app-btn-text">
+                                <small>Get it on</small>
+                                <strong>Google Play</strong>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Oxford Ave, Cary, NC 37511</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>mwiger@yahoo.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+537 547 - 6401</span>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Useful Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Services</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Vehicles</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Sedan</a></li>
+                        <li><a href="#">SUV</a></li>
+                        <li><a href="#">Van</a></li>
+                        <li><a href="#">Luxury</a></li>
+                        <li><a href="#">Convertible</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 Car Rental. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
+</body>
+
+</html>

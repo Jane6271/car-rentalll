@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rental - Experience the road like never before</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                CarRental
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="Vehicles.html">Vehicles</a></li>
+                <li><a href="About Us.html">About Us</a></li>
+                <li><a href="Contact Us.html">Contact Us</a></li>
+                <li><a href="Details.html">Details</a></li>
+                <li class="need-help">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+1234567890">Need Help:<br> +1 234-567-890</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Experience the road<br> like never before</h1>
+            <p>Choose from our wide selection of vehicles and embark on your next adventure with confidence and
+                style.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-view-cars">View Cars <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+        <div class="booking-form">
+            <h2>Book your car</h2>
+            <form>
+                <div class="form-group">
+                    <label for="car-type">Car type</label>
+                    <select id="car-type">
+                        <option value="">Select car type</option>
+                        <option value="economy">Economy</option>
+                        <option value="compact">Compact</option>
+                        <option value="mid-size">Mid-size</option>
+                        <option value="full-size">Full-size</option>
+                        <option value="suv">SUV</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="pickup">Pick-up location</label>
+                    <input type="text" id="pickup" placeholder="Enter city or airport">
+                </div>
+                <div class="form-group">
+                    <label for="dropoff">Drop-off location</label>
+                    <input type="text" id="dropoff" placeholder="Enter city or airport">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pickup-date">Pick-up date</label>
+                        <input type="date" id="pickup-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="dropoff-date">Drop-off date</label>
+                        <input type="date" id="dropoff-date">
+                    </div>
+                </div>
+                <button type="button" class="btn-book">Book now</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-container">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3>Availability</h3>
+                <p>Our extensive fleet ensures you'll find the perfect vehicle for your needs, available when you
+                    need
+                    it.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-couch"></i>
+                </div>
+                <h3>Comfort</h3>
+                <p>Travel in style and comfort with our well-maintained vehicles equipped with modern amenities.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-piggy-bank"></i>
+                </div>
+                <h3>Savings</h3>
+                <p>Get the best rates in the market with our competitive pricing and special discount offers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="benefits-container">
+            <div class="benefits-content">
+                <div class="benefit-image">
+                    <img src="https://i.pinimg.com/1200x/b6/ac/26/b6ac26e6ddbcf4adc924c95083089f45.jpg"
+                        alt="Luxury Car Rental">
+                </div>
+                <div class="benefit-list">
+                    <div class="benefit-item">
+                        <div class="benefit-number">1</div>
+                        <div class="benefit-content">
+                            <h3>Erat at semper</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam auctor, nisl eget
+                                ultricies tincidunt.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-number">2</div>
+                        <div class="benefit-content">
+                            <h3>Consectetur adipiscing</h3>
+                            <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+                                veniam.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-number">3</div>
+                        <div class="benefit-content">
+                            <h3>Tempor incididunt</h3>
+                            <p>Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-number">4</div>
+                        <div class="benefit-content">
+                            <h3>Labore et dolore</h3>
+                            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+                                fugiat
+                                nulla.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Selection Section -->
+    <section class="car-selection">
+        <h2>choose the car that<br> suits you.</h2>
+        <div class="car-grid">
+            <!-- Car Card 1 -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="https://i.pinimg.com/736x/09/79/ca/0979ca054f80bb85c0fbc1ae8074cb82.jpg"
+                        alt="Mercedes Maybach">
+                </div>
+                <div class="car-info">
+                    <div class="car-header">
+                        <h3 class="car-brand">Mercedes Maybach</h3>
+                        <p class="car-price">$25 - $60+</p>
+                    </div>
+                    <div class="car-features">
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <span>4 Seats</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-cog"></i>
+                            <span>Auto</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gas-pump"></i>
+                            <span>Hybrid</span>
+                        </div>
+                    </div>
+                    <button class="btn-details"
+                        onclick="openCarDetails('Mercedes', '25-60', '4', 'Auto', 'Hybrid', 'mercedes Maybach')">View
+                        Details</button>
+                </div>
+            </div>
+
+            <!-- Car Card 2 -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="https://i.pinimg.com/1200x/30/41/cb/3041cb27927560a094dac6d3d8c9026a.jpg" alt="Porsche">
+                </div>
+                <div class="car-info">
+                    <div class="car-header">
+                        <h3 class="car-brand">Porsche</h3>
+                        <p class="car-price">$40 - $80+</p>
+                    </div>
+                    <div class="car-features">
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <span>2 Seats</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-cog"></i>
+                            <span>Manual</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gas-pump"></i>
+                            <span>Petrol</span>
+                        </div>
+                    </div>
+                    <button class="btn-details"
+                        onclick="openCarDetails('Porsche', '40-80', '2', 'Manual', 'Petrol', 'porsche')">View
+                        Details</button>
+                </div>
+            </div>
+
+            <!-- Car Card 3 -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="https://i.pinimg.com/1200x/a1/b3/8c/a1b38cefb8bff695ea4004cfb81dd997.jpg" alt="bentley">
+                </div>
+                <div class="car-info">
+                    <div class="car-header">
+                        <h3 class="car-brand">Bentley</h3>
+                        <p class="car-price">$20 - $45+</p>
+                    </div>
+                    <div class="car-features">
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <span>4 Seats</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-cog"></i>
+                            <span>Auto</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gas-pump"></i>
+                            <span>Diesel</span>
+                        </div>
+                    </div>
+                    <button class="btn-details"
+                        onclick="openCarDetails('Toyota', '20-45', '4', 'Auto', 'Diesel', 'Bentley')">View
+                        Details</button>
+                </div>
+            </div>
+
+            <!-- Car Card 4 -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="https://i.pinimg.com/736x/20/96/5a/20965ad1a85227fba48c54436846721c.jpg" alt="BMW">
+                </div>
+                <div class="car-info">
+                    <div class="car-header">
+                        <h3 class="car-brand">BMW</h3>
+                        <p class="car-price">$35 - $70+</p>
+                    </div>
+                    <div class="car-features">
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <span>4 Seats</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-cog"></i>
+                            <span>Auto</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gas-pump"></i>
+                            <span>Diesel</span>
+                        </div>
+                    </div>
+                    <button class="btn-details"
+                        onclick="openCarDetails('BMW', '35-70', '4', 'Auto', 'Diesel', 'bmw')">View Details</button>
+                </div>
+            </div>
+
+            <!-- Car Card 5 -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="https://i.pinimg.com/736x/31/00/9f/31009fbb0d9a7d744f88320909023e68.jpg" alt="Audi">
+                </div>
+                <div class="car-info">
+                    <div class="car-header">
+                        <h3 class="car-brand">Audi</h3>
+                        <p class="car-price">$30 - $65+</p>
+                    </div>
+                    <div class="car-features">
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <span>4 Seats</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-cog"></i>
+                            <span>Auto</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gas-pump"></i>
+                            <span>Petrol</span>
+                        </div>
+                    </div>
+                    <button class="btn-details"
+                        onclick="openCarDetails('Audi', '30-65', '4', 'Auto', 'Petrol', 'audi')">View
+                        Details</button>
+                </div>
+            </div>
+
+            <!-- Car Card 6 -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="https://i.pinimg.com/1200x/b8/2e/61/b82e61d39ee1131c1091fb30adc77399.jpg"
+                        alt="Ford Mustang">
+                </div>
+                <div class="car-info">
+                    <div class="car-header">
+                        <h3 class="car-brand">Ford</h3>
+                        <p class="car-price">$25 - $50+</p>
+                    </div>
+                    <div class="car-features">
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <span>5 Seats</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-cog"></i>
+                            <span>Manual</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gas-pump"></i>
+                            <span>Petrol</span>
+                        </div>
+                    </div>
+                    <button class="btn-details"
+                        onclick="openCarDetails('Ford Mustang', '25-50', '4', 'Manual', 'Petrol', 'Ford Mustang')">View
+                        Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facts Section -->
+    <section class="facts-section">
+        <div class="facts-container">
+            <h2 class="facts-title">Facts In Numbers</h2>
+            <div class="facts-grid">
+                <div class="fact-item">
+                    <div class="fact-number">540+</div>
+                    <div class="fact-label">Cars </div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">30k+</div>
+                    <div class="fact-label">Customers</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">15+</div>
+                    <div class="fact-label"> Years</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">50m+</div>
+                    <div class="fact-label">Miles</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Car Rental</h3>
+                    <p>Your trusted partner for quality car rental services. We offer a wide range of vehicles to
+                        suit
+                        your needs and budget.</p>
+                    <div class="footer-app-buttons">
+                        <a href="#" class="footer-app-btn">
+                            <i class="fab fa-apple"></i>
+                            <div class="footer-app-btn-text">
+                                <small>Download on the</small>
+                                <strong>App Store</strong>
+                            </div>
+                        </a>
+                        <a href="#" class="footer-app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <div class="footer-app-btn-text">
+                                <small>Get it on</small>
+                                <strong>Google Play</strong>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Oxford Ave, Cary, NC 37511</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>mwiger@yahoo.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+537 547 - 6401</span>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Useful Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Services</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Vehicles</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Sedan</a></li>
+                        <li><a href="#">SUV</a></li>
+                        <li><a href="#">Van</a></li>
+                        <li><a href="#">Luxury</a></li>
+                        <li><a href="#">Convertible</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 Car Rental. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple form validation
+        document.querySelector('.btn-book').addEventListener('click', function () {
+            const carType = document.getElementById('car-type').value;
+            const pickup = document.getElementById('pickup').value;
+            const dropoff = document.getElementById('dropoff').value;
+            const pickupDate = document.getElementById('pickup-date').value;
+            const dropoffDate = document.getElementById('dropoff-date').value;
+
+            if (!carType || !pickup || !dropoff || !pickupDate || !dropoffDate) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // In a real application, this would submit the form to a server
+            alert('Booking request submitted successfully!');
+        });
+
+        // View Cars button functionality
+        document.querySelector('.btn-view-cars').addEventListener('click', function () {
+            // In a real application, this would navigate to the vehicles page
+            alert('Navigating to our vehicle selection...');
+        });
+
+        // Tab functionality
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // View Details button functionality
+        const viewDetailsButtons = document.querySelectorAll('.view-details-btn');
+        viewDetailsButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const vehicleName = this.closest('.vehicle-card').querySelector('.vehicle-name').textContent;
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: #1976d2;
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 1000;
+                    animation: slideIn 0.3s ease;
+                `;
+                notification.textContent = `Viewing details for ${vehicleName}`;
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            });
+        });
+
+        // Add animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all content cards
+        document.querySelectorAll('.content-card, .feature-item, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current) + (element.textContent.includes('+') ? '+' : '');
+            }, 30);
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('animated');
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        const number = parseInt(text.replace(/\D/g, ''));
+                        animateCounter(stat, number);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Toggle FAQ answers
+        document.addEventListener('DOMContentLoaded', () => {
+            const questionItems = document.querySelectorAll('.question-item');
+
+            questionItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    // Close all other items
+                    questionItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe question items
+            questionItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+                observer.observe(item);
+            });
+
+            // Animate booking section
+            const bookingInfo = document.querySelector('.booking-info');
+            const carImage = document.querySelector('.car-image');
+
+            bookingInfo.style.opacity = '0';
+            bookingInfo.style.transform = 'translateX(-30px)';
+            bookingInfo.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+
+            carImage.style.opacity = '0';
+            carImage.style.transform = 'translateX(30px)';
+            carImage.style.transition = 'opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s';
+
+            setTimeout(() => {
+                bookingInfo.style.opacity = '1';
+                bookingInfo.style.transform = 'translateX(0)';
+
+                setTimeout(() => {
+                    carImage.style.opacity = '1';
+                    carImage.style.transform = 'translateX(0)';
+                }, 300);
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>
